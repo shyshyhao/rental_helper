@@ -9,6 +9,7 @@
             --primary-color: #4A90E2;
             --secondary-color: #FFA500;
             --backup-color: #9B59B6;
+            --naver-color: #03C75A;
             --bg-color: #F4F7F9;
             --card-bg: #FFFFFF;
             --text-color: #333333;
@@ -61,18 +62,28 @@
             gap: 10px;
         }
 
-        .hotel-bar {
-            background-color: rgba(255, 255, 255, 0.25);
-            margin-top: 10px;
-            padding: 8px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: bold;
+        .luggage-badge {
+            display: inline-block;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            margin-top: 4px;
         }
 
-        .hotel-bar a {
+        .info-bar {
+            background-color: rgba(255, 255, 255, 0.22);
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .info-bar a.gmap-link {
             color: #FFF8E7;
             text-decoration: underline;
+            font-weight: bold;
         }
 
         .day-section {
@@ -84,7 +95,7 @@
             color: white;
             padding: 10px 15px;
             border-radius: 10px 10px 0 0;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: bold;
             display: flex;
             justify-content: space-between;
@@ -92,11 +103,13 @@
         }
 
         .day-title .date {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: normal;
             background-color: rgba(255,255,255,0.2);
             padding: 2px 8px;
             border-radius: 20px;
+            white-space: nowrap;
+            margin-left: 8px;
         }
 
         .day-title.backup-title {
@@ -128,40 +141,79 @@
             margin-bottom: 0;
         }
 
+        .meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
         .time-tag {
             font-size: 0.85rem;
             font-weight: bold;
             color: var(--primary-color);
-            display: inline-block;
-            margin-bottom: 4px;
         }
 
         .time-tag.backup-tag {
             color: var(--backup-color);
         }
 
+        .drive-badge {
+            font-size: 0.76rem;
+            background-color: #EBF3FA;
+            color: #2B6CB0;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .stay-badge {
+            font-size: 0.76rem;
+            background-color: #FEF5E7;
+            color: #B9770E;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
         .spot-name {
             font-size: 1.05rem;
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            line-height: 1.4;
         }
 
-        .spot-name a {
+        .spot-name a.gmap-link {
             color: #222222;
             text-decoration: none;
             border-bottom: 2px dashed var(--primary-color);
         }
 
-        .spot-card.backup-card .spot-name a {
+        .spot-card.backup-card .spot-name a.gmap-link {
             border-bottom: 2px dashed var(--backup-color);
         }
 
-        .spot-name a:hover {
+        .spot-name a.gmap-link:hover {
             color: var(--primary-color);
         }
 
-        .spot-card.backup-card .spot-name a:hover {
-            color: var(--backup-color);
+        .naver-btn {
+            display: inline-block;
+            background-color: var(--naver-color);
+            color: #FFFFFF !important;
+            font-size: 0.74rem;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 4px;
+            text-decoration: none !important;
+            border-bottom: none !important;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .naver-btn:hover {
+            background-color: #02b350;
         }
 
         .spot-desc {
@@ -169,25 +221,44 @@
             color: var(--text-muted);
         }
 
+        .option-block {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-top: 6px;
+            font-size: 0.88rem;
+        }
+
         .highlight {
             color: #D9534F;
             font-weight: bold;
         }
 
+        .booking-box {
+            background-color: #EEF5FC;
+            border: 1px solid #C8DDF5;
+            border-radius: 6px;
+            padding: 6px 10px;
+            margin-top: 6px;
+            font-size: 0.84rem;
+            color: #2C5282;
+        }
+
         .tag {
             display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             padding: 2px 6px;
             border-radius: 4px;
             font-weight: bold;
-            margin-left: 5px;
+            margin-left: 4px;
+            vertical-align: middle;
         }
 
         .tag-food { background-color: #FFE6CC; color: #D35400; }
         .tag-shop { background-color: #E8F8F5; color: #117A65; }
         .tag-view { background-color: #EAF2F8; color: #2471A3; }
         .tag-kid { background-color: #FDEDEC; color: #E74C3C; }
-        .tag-gift { background-color: #EBF5FB; color: #2E86C1; }
 
         footer {
             text-align: center;
@@ -202,52 +273,155 @@
 
     <header>
         <h1>濟州島親子四日遊 (2大1小) 🌴</h1>
-        <p>3歲幼兒友善版 ‧ 15:00後入住公寓 ‧ 點擊地標直接導航</p>
+        <p>含 Google & Naver 雙地圖導航 ‧ 車程與停留時間預估</p>
         <div class="flight-info">
-            <div>🛫 去程：11/27 (五)<br><b>IT654</b> 07:50 - 10:45</div>
-            <div>🛬 回程：11/30 (一)<br><b>IT655</b> 11:40 - 12:55</div>
+            <div>
+                🛫 去程：11/27 (五)<br>
+                <b>IT654</b> 07:50 - 10:45<br>
+                <span class="luggage-badge">🧳 託運行李 15kg</span>
+            </div>
+            <div>
+                🛬 回程：11/30 (一)<br>
+                <b>IT655</b> 11:40 - 12:55<br>
+                <span class="luggage-badge">🧳 託運行李 20kg</span>
+            </div>
         </div>
-        <div class="hotel-bar">
-            🏨 全程住宿：<a href="https://maps.app.goo.gl/UM7psFWk1iK7f7jV9" target="_blank">濟州中央公園酒店公寓 (Central Park Residence)</a>
+        <div class="info-bar">
+            🏨 <b>全程住宿：</b><a class="gmap-link" href="https://maps.app.goo.gl/UM7psFWk1iK7f7jV9" target="_blank">濟州中央公園酒店公寓 (제주센트럴파크레지던스)</a>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4" target="_blank">N Naver</a><br>
+            ⏰ 入住：15:00 後 ／ 退房：<b>11:00 前退房</b>
+        </div>
+        <div class="info-bar">
+            🚗 <b>樂天租車訂單：</b><code>2622651208</code> ｜ 金額：<b>304,603.00 KRW</b>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%98%A4%ED%86%A0%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank">N 樂天取車點</a><br>
+            📅 取車：2026-11-27 <b>11:30</b> ／ 還車：2026-11-30 <b>09:30</b>
         </div>
     </header>
 
     <!-- DAY 1 -->
     <div class="day-section">
         <div class="day-title">
-            <span>Day 1 ‧ 外帶解酒湯 ➔ 涯月散步 ➔ 公寓入住 ➔ 烤肉與 Olive Young</span>
+            <span>Day 1 ‧ 午餐雙方案 ➔ 彩虹道路 ➔ 涯月 ➔ 入住與晚餐</span>
             <span class="date">11/27 (五)</span>
         </div>
         <div class="card-container">
             <div class="spot-card">
-                <span class="time-tag">10:45 - 11:45</span>
-                <div class="spot-name">濟州國際機場抵達 & 樂天取車</div>
-                <div class="spot-desc">辦理入境手續與租車，確認安裝好幼兒汽車安全座椅。</div>
+                <div class="meta-row">
+                    <span class="time-tag">10:45 - 11:45</span>
+                    <span class="drive-badge">🚌 機場接駁約 5-10 分</span>
+                    <span class="stay-badge">⏱️ 領車約 30 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=10822184518429188206" target="_blank">濟州國際機場 & 樂天租車取車</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%98%A4%ED%86%A0%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank">N Naver</a>
+                </div>
+                <div class="spot-desc">辦理入境後搭乘接駁車至樂天取車，確認安裝好幼兒汽車安全座椅。</div>
+                <div class="booking-box">
+                    🚗 <b>樂天租車取車時間：</b>11:30 ｜ 訂單編號：<b>2622651208</b>（304,603.00 KRW）
+                </div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">12:00 - 12:45</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=12140685934529367462" target="_blank">宇進解酒湯 (우진해장국)</a><span class="tag tag-food">外帶免排隊</span></div>
-                <div class="spot-desc">進店直接告知櫃檯要「外帶 (Po-jang)」，約 5-10 分鐘即可取餐！外帶招牌蕨菜牛肉絲湯，加點一份不辣的<span class="highlight">綠豆煎餅</span>給小孩在車上或散步時墊胃。</div>
+                <div class="meta-row">
+                    <span class="time-tag">12:00 - 13:15</span>
+                    <span class="drive-badge">🚗 從取車處出發約 10-15 分</span>
+                    <span class="stay-badge">⏱️ 停留約 60-75 分</span>
+                </div>
+                <div class="spot-name">Day 1 午餐（二選一）<span class="tag tag-food">午餐方案</span></div>
+                <div class="option-block">
+                    <b>方案一（市場小吃＋外帶解酒湯）：</b><br>
+                    1. <a class="gmap-link" href="https://maps.google.com/?cid=4366899934413159669" target="_blank">濟州東門在來市場</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%8F%99%EB%AC%B8%EC%9E%AC%EB%9E%98%EC%8B%9C%EC%9E%A5" target="_blank">N Naver</a>
+                    ＆ <a class="gmap-link" href="https://maps.google.com/?cid=4572885829171225304" target="_blank">Abebe Bakery</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%95%84%EB%B2%A0%EB%B2%A0%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EC%A0%9C%EC%A3%BC" target="_blank">N Naver</a>（買小吃與爆漿麵包）。<br>
+                    2. 車程 5 分至 <a class="gmap-link" href="https://maps.google.com/?cid=12140685934529367462" target="_blank">宇進解酒湯 (우진해장국)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%9A%B0%EC%A7%84%ED%95%B4%EC%9E%A5%EA%B5%AD" target="_blank">N Naver</a> 外帶蕨菜湯與不辣綠豆煎餅。
+                </div>
+                <div class="option-block">
+                    <b>方案二（直接吃燒肉）：</b><br>
+                    <a class="gmap-link" href="https://maps.app.goo.gl/FQZRqFBauaZNBEMU7?g_st=ac" target="_blank">指定午餐燒肉店</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%9D%91%EB%8F%BC%EC%A7%80" target="_blank">N 搜附近燒肉</a>（下機後直接坐下來大啖烤肉，免在市場人擠人，從機場取車處過去約 10 分鐘）。
+                </div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">13:15 - 15:15</span>
-                <div class="spot-name">涯月海岸散步 & <a href="https://maps.google.com/?cid=789095604944056850" target="_blank">gyulgyulstore</a> / <a href="https://maps.google.com/?cid=11552712882253971529" target="_blank">my jeju GIFT</a><span class="tag tag-view">海景步道</span><span class="tag tag-shop">米飛兔</span></div>
-                <div class="spot-desc">在下午 3 點入住前先開往西部涯月。推嬰兒車漫步平緩的漢潭海岸步道吹海風，採買濟州限定的柑橘米飛兔玩偶！小孩若在汽座睡著也可順著海岸線兜風。</div>
+                <div class="meta-row">
+                    <span class="time-tag">13:30 - 14:00</span>
+                    <span class="drive-badge">🚗 車程約 10-15 分</span>
+                    <span class="stay-badge">⏱️ 停留約 20-30 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.app.goo.gl/L1BYobst7jen2kn26" target="_blank">道頭洞彩虹海岸道路 (도두동 무지개해안도로)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%8F%84%EB%91%90%EB%8F%99%20%EB%AC%B4%EC%A7%80%EA%B0%9C%ED%95%B4%EC%95%88%EB%8F%84%EB%A1%9C" target="_blank">N Naver</a>
+                    <span class="tag tag-view">拍照打卡</span>
+                </div>
+                <div class="spot-desc">位於機場北側海邊，往西去涯月的必經順路！彩色防波堤搭配湛藍大海，幫小朋友拍美照非常可愛（海風較大請牽好幼兒）。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">15:45 - 17:30</span>
-                <div class="spot-name"><a href="https://maps.app.goo.gl/UM7psFWk1iK7f7jV9" target="_blank">濟州中央公園酒店公寓 Check-in</a><span class="tag tag-kid">休息補眠</span></div>
-                <div class="spot-desc">返回市區辦理 15:00 之後的入住，享用外帶餐點，讓快 3 歲的小孩在舒適公寓房間內小睡片刻。</div>
+                <div class="meta-row">
+                    <span class="time-tag">14:25 - 15:35</span>
+                    <span class="drive-badge">🚗 從彩虹道路出發約 25 分</span>
+                    <span class="stay-badge">⏱️ 停留約 60-70 分</span>
+                </div>
+                <div class="spot-name">
+                    涯月海岸步道 & 
+                    <a class="gmap-link" href="https://maps.google.com/?cid=789095604944056850" target="_blank">gyulgyulstore</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EA%B7%A4%EA%B7%A4%EC%8A%A4%ED%86%A0%EC%96%B4" target="_blank">N Naver</a> / 
+                    <a class="gmap-link" href="https://maps.google.com/?cid=11552712882253971529" target="_blank">my jeju GIFT</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A7%88%EC%9D%B4%EC%A0%9C%EC%A3%BC%EA%B8%B0%ED%94%84%ED%8A%B8" target="_blank">N Naver</a>
+                    <span class="tag tag-shop">米飛兔</span>
+                </div>
+                <div class="spot-desc">推嬰兒車漫步漢潭海岸步道吹海風，去選物店採買濟州限定的柑橘、海女版米飛兔玩偶！</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">18:00 - 19:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=5854162730820845842" target="_blank">熟成到 濟州本店 (숙성도)</a><span class="tag tag-food">極品烤肉</span></div>
-                <div class="spot-desc">提早使用 Catchtable 線上登記候位。專人桌邊代烤，將鮮嫩黑豬肉剪碎搭配白飯與蒸蛋，大人小孩都滿足！</div>
+                <div class="meta-row">
+                    <span class="time-tag">16:05 - 17:30</span>
+                    <span class="drive-badge">🚗 從涯月返回飯店約 30 分</span>
+                    <span class="stay-badge">⏱️ 休息約 90 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.app.goo.gl/UM7psFWk1iK7f7jV9" target="_blank">濟州中央公園酒店公寓 Check-in</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4" target="_blank">N Naver</a>
+                    <span class="tag tag-kid">午睡補眠</span>
+                </div>
+                <div class="spot-desc">15:00 後辦理入住，享用外帶點心，讓快 3 歲的小孩在舒適公寓房間內小睡片刻。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">20:00 - 21:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=1263056073167154312" target="_blank">Olive Young 蓮洞旗艦店</a><span class="tag tag-shop">美妝掃貨</span></div>
-                <div class="spot-desc">位於公寓步行商圈內，營業至 23:00。一人進店盡情選購美妝面膜，另一人輕鬆陪小孩散步。</div>
+                <div class="meta-row">
+                    <span class="time-tag">18:00 - 19:30</span>
+                    <span class="drive-badge">🚗 從飯店出發約 5-15 分</span>
+                    <span class="stay-badge">⏱️ 用餐約 90 分</span>
+                </div>
+                <div class="spot-name">Day 1 晚餐（三選一）<span class="tag tag-food">晚餐方案</span></div>
+                <div class="option-block">
+                    <b>方案一：</b><a class="gmap-link" href="https://maps.google.com/?cid=5854162730820845842" target="_blank">熟成到 濟州本店 (숙성도)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%88%99%EC%84%B1%EB%8F%84%20%EB%85%B8%ED%98%95%EB%B3%B8%EC%A0%90" target="_blank">N Naver</a>（距飯店車程約 5 分，需用 Catchtable 線上候位，專人代烤厚切黑豬肉）。
+                </div>
+                <div class="option-block">
+                    <b>方案二：</b><a class="gmap-link" href="https://maps.app.goo.gl/4Ha2qUW1sf8wrYM57" target="_blank">指定晚餐餐廳 方案二</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A7%9B%EC%A7%91" target="_blank">N Naver</a>（點擊 Google Map 確認店名後一鍵導航）。
+                </div>
+                <div class="option-block">
+                    <b>方案三：</b><a class="gmap-link" href="https://maps.app.goo.gl/RVR5j8GNu75DBHUz8" target="_blank">指定晚餐餐廳 方案三</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%A7%9B%EC%A7%91" target="_blank">N Naver</a>（點擊 Google Map 確認店名後一鍵導航）。
+                </div>
+            </div>
+
+            <div class="spot-card">
+                <div class="meta-row">
+                    <span class="time-tag">20:00 - 21:30</span>
+                    <span class="drive-badge">🚶 飯店步行／車程約 5 分</span>
+                    <span class="stay-badge">⏱️ 停留約 60-90 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=1263056073167154312" target="_blank">Olive Young 蓮洞旗艦店 (올리브영)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EC%A0%9C%EC%A3%BC%EC%97%B0%EB%8F%99%EC%A0%90" target="_blank">N Naver</a>
+                    <span class="tag tag-shop">美妝掃貨</span>
+                </div>
+                <div class="spot-desc">營業至 23:00。一人進店盡情採買保養面膜，另一人輕鬆陪小孩散步。</div>
             </div>
         </div>
     </div>
@@ -255,39 +429,92 @@
     <!-- DAY 2 -->
     <div class="day-section">
         <div class="day-title">
-            <span>Day 2 ‧ 西南部景觀 ➔ 海女烤肉 ➔ 樂天超市採買</span>
+            <span>Day 2 ‧ 競馬公園 ➔ 雪綠茶 ➔ 大岩壁與海女烤肉 ➔ 樂天超市</span>
             <span class="date">11/28 (六)</span>
         </div>
         <div class="card-container">
             <div class="spot-card">
-                <span class="time-tag">09:30 - 11:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=12140685934529367462" target="_blank">濟州堂 (제주당)</a> & <a href="https://maps.google.com/?cid=8940608552391039864" target="_blank">Saebil 咖啡廳</a><span class="tag tag-kid">推車友善</span></div>
-                <div class="spot-desc">全島最大綠意景觀咖啡廳，空間開闊平坦極好推車。點無咖啡因鮮橘子汁、玉米麵包與軟法給小朋友當早茶點心。</div>
+                <div class="meta-row">
+                    <span class="time-tag">09:30 - 11:30</span>
+                    <span class="drive-badge">🚗 飯店出發至首站約 20 分</span>
+                    <span class="stay-badge">⏱️ 停留約 120 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.app.goo.gl/Fa4A8uzXhQSLErJn6?g_st=ac" target="_blank">濟州競馬公園 (렛츠런파크 제주)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A0%9B%EC%B8%A0%EB%9F%B0%ED%8C%8C%ED%81%AC%20%EC%A0%9C%EC%A3%BC" target="_blank">N Naver</a>
+                    <span class="tag tag-kid">幼兒放電首選</span>
+                </div>
+                <div class="spot-desc">從飯店往西開約 20 分鐘即達！園區超大、推車超好推，可以看小馬、玩大型兒童遊樂設施與草皮奔跑，非常適合 3 歲幼兒早上放電。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">12:00 - 13:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=3847348981180217066" target="_blank">Galchiwang 白帶魚料理 (갈치왕)</a><span class="tag tag-food">幼兒配飯神物</span></div>
-                <div class="spot-desc">整條巨無霸烤白帶魚由專人桌邊細心剔除魚刺，肉質細嫩鮮甜，極度適合拌白飯餵食幼兒。</div>
+                <div class="meta-row">
+                    <span class="time-tag">11:55 - 12:55</span>
+                    <span class="drive-badge">🚗 從競馬公園出發約 25 分</span>
+                    <span class="stay-badge">⏱️ 停留約 60 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=15349503375836473177" target="_blank">O’sulloc 雪綠茶博物館 (오설록 티 뮤지엄)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%98%A4%EC%84%A4%EB%A1%9D%20%ED%8B%B0%20%EB%AE%A4%EC%A7%80%EC%97%84" target="_blank">N Naver</a>
+                    <span class="tag tag-shop">抹茶點心</span>
+                </div>
+                <div class="spot-desc">室內恆溫動線好推車，採買罐裝抹茶抹醬當伴手禮，大人享用抹茶冰淇淋與蛋糕捲。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">14:00 - 15:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=16892243613461625135" target="_blank">山茶花之丘 (Camellia Hill)</a><span class="tag tag-view">秋冬花季</span></div>
-                <div class="spot-desc">11 月底正值山茶花盛開期！步道平緩好推車，林蔭茂密，非常適合帶快 3 歲幼兒自在漫步拍照。</div>
+                <div class="meta-row">
+                    <span class="time-tag">13:15 - 14:30</span>
+                    <span class="drive-badge">🚗 從雪綠茶出發約 15 分</span>
+                    <span class="stay-badge">⏱️ 用餐約 75 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=3847348981180217066" target="_blank">Galchiwang 白帶魚料理 (갈치왕)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EA%B0%88%EC%B9%98%EC%99%95" target="_blank">N Naver</a>
+                    <span class="tag tag-food">幼兒配飯神物</span>
+                </div>
+                <div class="spot-desc">整條巨無霸烤白帶魚由專人桌邊細心挑除魚刺，肉質細嫩鮮甜，極度適合拌白飯餵食幼兒。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">16:00 - 16:45</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=2996918835848270559" target="_blank">大浦海岸柱狀節理帶【大岩壁】</a><span class="tag tag-view">快閃拍照</span></div>
-                <div class="spot-desc">牽著小朋友沿木棧道欣賞垂直巨型火山岩壁與驚濤拍岸景觀（階梯處需大人留心，快閃停留約 30-40 分鐘）。</div>
+                <div class="meta-row">
+                    <span class="time-tag">14:50 - 15:40</span>
+                    <span class="drive-badge">🚗 從白帶魚店出發約 15 分</span>
+                    <span class="stay-badge">⏱️ 停留約 45-50 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=2996918835848270559" target="_blank">大浦海岸柱狀節理帶【大岩壁】 (주상절리대)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A4%91%EB%AC%B8%EB%8C%80%ED%8F%AC%ED%95%B4%EC%95%88%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80" target="_blank">N Naver</a>
+                    <span class="tag tag-view">自然奇景</span>
+                </div>
+                <div class="spot-desc">牽著小朋友沿木棧道欣賞垂直巨型火山岩壁與驚濤拍岸景觀（部分階梯處請大人牽好）。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">17:15 - 19:00</span>
-                <div class="spot-name"><a href="https://maps.app.goo.gl/UZyha47kGyZR9BZ69" target="_blank">大浦海女烤肉 (대포해녀횟집/해녀구이)</a><span class="tag tag-food">指定海鮮烤肉</span></div>
-                <div class="spot-desc">將原炸豬排調整為指定海女餐廳！就位於大岩壁附近，一邊看海一邊品嘗現撈新鮮烤鮑魚、海鮮盤與肉品，體驗濟州在地海女風味。</div>
+                <div class="meta-row">
+                    <span class="time-tag">16:00 - 17:45</span>
+                    <span class="drive-badge">🚗 緊鄰大岩壁約 5 分</span>
+                    <span class="stay-badge">⏱️ 用餐約 90-105 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.app.goo.gl/UZyha47kGyZR9BZ69" target="_blank">大浦海女烤肉 (대포해녀횟집/해녀구이)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%8C%80%ED%8F%AC%ED%95%B4%EB%85%80" target="_blank">N Naver</a>
+                    <span class="tag tag-food">海景海鮮烤肉</span>
+                </div>
+                <div class="spot-desc">坐在面海景觀位品嘗新鮮現烤鮑魚、海鮮盤與肉品，感受地道濟州海女海味（提早吃晚餐避開塞車回市區）。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">19:45 - 21:15</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=10822184518429188206" target="_blank">樂天超市 濟州店 (Lotte Mart)</a><span class="tag tag-shop">大採買</span></div>
-                <div class="spot-desc">回市區前往大型樂天超市！推著大型賣場推車採買濟州柑橘、零食餅乾、漢拏山燒酒、幼兒點心及伴手禮。</div>
+                <div class="meta-row">
+                    <span class="time-tag">18:45 - 20:30</span>
+                    <span class="drive-badge">🚗 從西歸浦回市區約 50-60 分</span>
+                    <span class="stay-badge">⏱️ 採買約 90 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=10822184518429188206" target="_blank">樂天超市 濟州店 (롯데마트 제주점)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%20%EC%A0%9C%EC%A3%BC%EC%A0%90" target="_blank">N Naver</a>
+                    <span class="tag tag-shop">大採買</span>
+                </div>
+                <div class="spot-desc">就在公寓附近（開回公寓僅 5 分鐘）！推著大賣場推車採買濟州柑橘、零食、漢拏山燒酒與伴手禮。</div>
             </div>
         </div>
     </div>
@@ -295,39 +522,95 @@
     <!-- DAY 3 -->
     <div class="day-section">
         <div class="day-title">
-            <span>Day 3 ‧ 必訪貝果、史努比庭園放電 & 明珍鮑魚</span>
+            <span>Day 3 ‧ 貝果 ➔ 史努比庭園 ➔ 採橘子體驗 ➔ 明珍鮑魚</span>
             <span class="date">11/29 (日)</span>
         </div>
         <div class="card-container">
             <div class="spot-card">
-                <span class="time-tag">07:30 - 08:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=17565345719363845014" target="_blank">Audrant Bakery 大蒜麵包</a><span class="tag tag-food">必吃外帶</span></div>
-                <div class="spot-desc">一早前往咸德海灘旁外帶出爐的大蒜麵包，吸飽濃郁大蒜奶油乳酪，口感極度銷魂！</div>
+                <div class="meta-row">
+                    <span class="time-tag">07:30 - 08:20</span>
+                    <span class="drive-badge">🚗 飯店出發至首站約 30 分</span>
+                    <span class="stay-badge">⏱️ 外帶約 20 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=17565345719363845014" target="_blank">Audrant Bakery 大蒜麵包 (오드랑베이커리)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%98%A4%EB%93%9C%EB%9E%91%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC" target="_blank">N Naver</a>
+                    <span class="tag tag-food">必吃外帶</span>
+                </div>
+                <div class="spot-desc">一早前往咸德海灘旁外帶出爐的大蒜麵包，吸飽濃郁大蒜奶油乳酪，香氣十足！</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">09:00 - 10:00</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=4242631562947266657" target="_blank">London Bagel Museum 濟州店</a><span class="tag tag-view">必去排隊店</span></div>
-                <div class="spot-desc">提早使用 Catchtable 線上登記外帶，現場直接領取招牌磚牆貝果，不用帶著幼兒在海邊罰站排隊！</div>
+                <div class="meta-row">
+                    <span class="time-tag">08:45 - 09:45</span>
+                    <span class="drive-badge">🚗 從咸德出發約 20 分</span>
+                    <span class="stay-badge">⏱️ 停留約 45-60 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=4242631562947266657" target="_blank">London Bagel Museum 濟州店 (런던베이글뮤지엄)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%9F%B0%EB%8D%98%EB%B2%A0%EC%9D%B4%EA%B8%80%EB%AE%A4%EC%A7%80%EC%97%84%20%EC%A0%9C%EC%A3%BC" target="_blank">N Naver</a>
+                    <span class="tag tag-view">排隊名店</span>
+                </div>
+                <div class="spot-desc">提早使用 Catchtable 線上登記外帶，現場直接領取招牌磚牆貝果，免去帶著幼兒久候。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">10:30 - 14:00</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=10636848039649514681" target="_blank">Snoopy Garden (史努比庭園)</a><span class="tag tag-kid">幼兒放電首選</span></div>
-                <div class="spot-desc">取代風大顛簸的牛島！園區全程有無障礙推車步道，室內外滿滿史努比拍照造景與大草皮，午餐可直接在園區內親子餐廳用餐。</div>
+                <div class="meta-row">
+                    <span class="time-tag">10:15 - 13:30</span>
+                    <span class="drive-badge">🚗 從貝果店出發約 25 分</span>
+                    <span class="stay-badge">⏱️ 停留約 3 小時</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=10636848039649514681" target="_blank">Snoopy Garden 史努比庭園 (스누피가든)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%8A%A4%EB%88%84%ED%94%BC%EA%B0%80%EB%93%A0" target="_blank">N Naver</a>
+                    <span class="tag tag-kid">幼兒放電首選</span>
+                </div>
+                <div class="spot-desc">園區全程有無障礙推車步道，室內外滿滿史努比拍照造景與平整草皮，午餐可直接在園區內親子餐廳享用。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">14:30 - 15:30</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=14093950293113945952" target="_blank">咸德海灘 (Hamdeok Beach)</a><span class="tag tag-view">踩沙看海</span></div>
-                <div class="spot-desc">濟州水質最清澈、沙灘平緩的淺灘，帶小朋友在沙灘邊玩沙、吹吹海風休息。</div>
+                <div class="meta-row">
+                    <span class="time-tag">14:10 - 15:40</span>
+                    <span class="drive-badge">🚗 車程約 25-35 分</span>
+                    <span class="stay-badge">⏱️ 停留約 60-90 分</span>
+                </div>
+                <div class="spot-name">濟州採橘子體驗（二選一）<span class="tag tag-kid">親子採果</span></div>
+                <div class="option-block">
+                    <b>選項 A（指定橘子體驗農場）：</b><br>
+                    <a class="gmap-link" href="https://maps.app.goo.gl/n6oShbPuuCd7BBmK7" target="_blank">指定濟州橘子園體驗農場</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EA%B0%90%EA%B7%A4%EC%B2%B4%ED%97%98%EB%86%8D%EC%9E%A5" target="_blank">N 搜附近橘子園</a>（11月底正值蜜柑盛產期，高度低矮非常適合 3 歲小朋友拿小剪刀體驗採橘子與拍照）。
+                </div>
+                <div class="option-block">
+                    <b>選項 B（室內外兼具）：</b><br>
+                    <a class="gmap-link" href="https://maps.google.com/?cid=12140685934529367462" target="_blank">西歸浦柑橘博物館 (감귤박물관)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank">N Naver</a>（擁有室內溫室與戶外採橘體驗區，推車方便且不受風雨影響）。
+                </div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">16:30 - 18:00</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=17537749748087178306" target="_blank">明珍鮑魚 (Myeongjin Jeonbok)</a><span class="tag tag-food">大餐收尾</span></div>
+                <div class="meta-row">
+                    <span class="time-tag">16:30 - 18:00</span>
+                    <span class="drive-badge">🚗 車程約 35-45 分</span>
+                    <span class="stay-badge">⏱️ 用餐約 90 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=17537749748087178306" target="_blank">明珍鮑魚 (명진전복)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%AA%85%EC%A7%84%EC%A0%84%EB%B3%B5" target="_blank">N Naver</a>
+                    <span class="tag tag-food">大餐收尾</span>
+                </div>
                 <div class="spot-desc">回市區前順路前往！現點現烤鮑魚、香濃微焦的<span class="highlight">鮑魚石鍋飯</span>，以及溫潤順口、極適合幼兒享用的鮑魚粥，附贈的烤鯖魚更是小孩配飯神器。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">19:00</span>
-                <div class="spot-name">返回中央公園公寓</div>
-                <div class="spot-desc">回到公寓洗個熱水澡，舒舒服服整理行李與裝箱戰利品。</div>
+                <div class="meta-row">
+                    <span class="time-tag">18:50</span>
+                    <span class="drive-badge">🚗 從明珍鮑魚回飯店約 50 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.app.goo.gl/UM7psFWk1iK7f7jV9" target="_blank">返回中央公園公寓</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4" target="_blank">N Naver</a>
+                </div>
+                <div class="spot-desc">回到公寓洗個熱水澡，舒舒服服整理行李與裝箱戰利品（留意明早 11:00 前退房）。</div>
             </div>
         </div>
     </div>
@@ -335,24 +618,44 @@
     <!-- DAY 4 -->
     <div class="day-section">
         <div class="day-title">
-            <span>Day 4 ‧ 悠閒退房與返程</span>
+            <span>Day 4 ‧ 退房、還車與返程</span>
             <span class="date">11/30 (一)</span>
         </div>
         <div class="card-container">
             <div class="spot-card">
-                <span class="time-tag">08:30 - 09:30</span>
-                <div class="spot-name">公寓早餐 & 退房</div>
-                <div class="spot-desc">利用廚房微波爐加熱前一天採買的貝果或麵包，收拾行李辦理 Check-out。</div>
+                <div class="meta-row">
+                    <span class="time-tag">08:00 - 09:10</span>
+                    <span class="stay-badge">⏱️ 退房前準備</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.app.goo.gl/UM7psFWk1iK7f7jV9" target="_blank">公寓早餐 & 辦理退房</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EB%A0%88%EC%A7%80%EB%8D%98%EC%8A%A4" target="_blank">N Naver</a>
+                </div>
+                <div class="spot-desc">利用廚房微波爐加熱前一天採買的貝果或麵包，整理行李並辦理 Check-out（飯店規定 <span class="highlight">11:00 前退房</span>，配合還車時間建議 09:10 前出發）。</div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">09:45 - 10:20</span>
-                <div class="spot-name">樂天租車還車 ➔ 機場報到</div>
-                <div class="spot-desc">前往樂天機場站還車（手續約 15 分鐘），並於 10:20 前抵達濟州機場櫃檯辦理登機。</div>
+                <div class="meta-row">
+                    <span class="time-tag">09:30 - 10:20</span>
+                    <span class="drive-badge">🚗 從飯店至樂天還車約 10-15 分</span>
+                    <span class="stay-badge">⏱️ 還車與接駁約 30 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=10822184518429188206" target="_blank">樂天租車還車 ➔ 濟州機場報到</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%98%A4%ED%86%A0%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank">N Naver</a>
+                </div>
+                <div class="spot-desc">前往樂天機場站還車（搭乘接駁車至機場航廈），並於 10:20 前抵達濟州機場虎航櫃檯辦理登機與託運。</div>
+                <div class="booking-box">
+                    🚗 <b>樂天租車還車時間：</b>09:30 ｜ 訂單編號：<b>2622651208</b>
+                </div>
             </div>
+
             <div class="spot-card">
-                <span class="time-tag">11:40</span>
+                <div class="meta-row">
+                    <span class="time-tag">11:40</span>
+                </div>
                 <div class="spot-name">搭乘虎航 IT655 返台</div>
-                <div class="spot-desc">預計 12:55 抵達台灣，圓滿結束精彩好玩的濟州島親子之旅！</div>
+                <div class="spot-desc">回程託運行李額度 <span class="highlight">20kg</span>，預計 12:55 抵達台灣，圓滿結束濟州島親子之旅！</div>
             </div>
         </div>
     </div>
@@ -360,23 +663,48 @@
     <!-- 備用遺珠清單 -->
     <div class="day-section">
         <div class="day-title backup-title">
-            <span>🌟 彈性備用小吃與備案清單</span>
+            <span>🌟 備案景點與彈性小吃清單</span>
             <span class="date">自由替換</span>
         </div>
         <div class="card-container">
             <div class="spot-card backup-card">
-                <span class="time-tag backup-tag">Day 1 烤肉備案</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=12737749742404620000" target="_blank">夢碳 涯月店 (몽탄)</a><span class="tag tag-food">稻草燻烤</span></div>
-                <div class="spot-desc">若不想在市區等熟成到，可提早在 Catchtable 預訂涯月夢碳的傍晚用餐時段。</div>
+                <div class="meta-row">
+                    <span class="time-tag backup-tag">Day 2 景點備案</span>
+                    <span class="drive-badge">🚗 距雪綠茶約 10 分</span>
+                    <span class="stay-badge">⏱️ 建議停留 60-90 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=16892243613461625135" target="_blank">山茶花之丘 (카멜리아힐)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%B9%B4%EB%A9%9C%EB%A6%AC%EC%95%84%ED%9E%90" target="_blank">N Naver</a>
+                    <span class="tag tag-view">11月茶梅花季</span>
+                </div>
+                <div class="spot-desc">若 Day 2 時間充裕或想看花海可加入！11月底正值早開山茶花（粉紅/桃紅茶梅）盛開，步道平緩好推車。</div>
             </div>
+
             <div class="spot-card backup-card">
-                <span class="time-tag backup-tag">市區名產點心</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=4572885829171225304" target="_blank">Abebe Bakery</a><span class="tag tag-shop">爆漿麵包</span></div>
-                <div class="spot-desc">東門市場旁的排隊名店，多種口味的爆漿鮮奶油麵包。</div>
+                <div class="meta-row">
+                    <span class="time-tag backup-tag">Day 2 咖啡廳備案</span>
+                    <span class="drive-badge">🚗 距競馬公園約 15 分</span>
+                    <span class="stay-badge">⏱️ 建議停留 60 分</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=12140685934529367462" target="_blank">濟州堂 (제주당)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%8B%B9" target="_blank">N Naver</a>
+                    <span class="tag tag-kid">推車友善</span>
+                </div>
+                <div class="spot-desc">全島最大綠意景觀咖啡廳，空間平坦開闊，若小孩需要吹冷暖氣休息吃麵包可隨時穿插。</div>
             </div>
+
             <div class="spot-card backup-card">
-                <span class="time-tag backup-tag">大人宵夜首選</span>
-                <div class="spot-name"><a href="https://maps.google.com/?cid=8422184518429188206" target="_blank">BHC 炸雞 (蓮洞店)</a><span class="tag tag-food">外帶宵夜</span></div>
+                <div class="meta-row">
+                    <span class="time-tag backup-tag">大人宵夜首選</span>
+                    <span class="drive-badge">🚶 飯店周邊</span>
+                </div>
+                <div class="spot-name">
+                    <a class="gmap-link" href="https://maps.google.com/?cid=8422184518429188206" target="_blank">BHC 炸雞 蓮洞店 (BHC치킨)</a>
+                    <a class="naver-btn" href="https://map.naver.com/p/search/BHC%EC%B9%98%ED%82%A8%20%EC%A0%9C%EC%A3%BC%EC%97%B0%EB%8F%99%EC%A0%90" target="_blank">N Naver</a>
+                    <span class="tag tag-food">外帶宵夜</span>
+                </div>
                 <div class="spot-desc">等小孩在公寓睡著後，大人下樓外帶招牌 Macho King 炸雞回房間享用！</div>
             </div>
         </div>
