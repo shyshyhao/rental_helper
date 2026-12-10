@@ -1,0 +1,8 @@
+.DS_Store
+.understand-anything/
+*.log
+*.tmp
+node_modules/
+.env*
+tokens.json
+config.json

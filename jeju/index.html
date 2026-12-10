@@ -71,6 +71,85 @@
             margin-top: 4px;
         }
 
+        /* 門禁防護牆樣式 */
+        #auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1A202C, #2D3748);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #FFFFFF;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .auth-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #FFA500;
+        }
+
+        .auth-card p {
+            font-size: 0.9rem;
+            color: #CBD5E0;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .auth-input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .auth-input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(0, 0, 0, 0.3);
+            color: #FFF;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .auth-btn {
+            background: #4A90E2;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .auth-btn:hover {
+            background: #357ABD;
+        }
+
+        .auth-error {
+            color: #FC8181;
+            font-size: 0.82rem;
+            margin-top: 10px;
+            display: none;
+        }
+
         .info-bar {
             background-color: rgba(255, 255, 255, 0.22);
             margin-top: 10px;
@@ -271,6 +350,20 @@
 </head>
 <body>
 
+    <!-- 方案二：金鑰保護門禁 (URL ?k=family520 或輸入密碼) -->
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div style="font-size:2.5rem; margin-bottom:10px;">🔒</div>
+            <h2>私人行程受保護</h2>
+            <p>此頁面為家庭專屬行程。請點擊專屬連結，或於下方輸入通關暗號解鎖。</p>
+            <div class="auth-input-group">
+                <input type="password" id="auth-key-input" class="auth-input" placeholder="請輸入通關暗號" onkeydown="if(event.key==='Enter') verifyKey()">
+                <button class="auth-btn" onclick="verifyKey()">進入</button>
+            </div>
+            <div id="auth-error-msg" class="auth-error">暗號不正確，請重新輸入</div>
+        </div>
+    </div>
+
     <header>
         <h1>濟州島親子四日遊 (2大1小) 🌴</h1>
         <p>含 Google & Naver 雙地圖導航 ‧ 車程與停留時間預估</p>
@@ -292,7 +385,7 @@
             ⏰ 入住：15:00 後 ／ 退房：<b>11:00 前退房</b>
         </div>
         <div class="info-bar">
-            🚗 <b>樂天租車訂單：</b><code>2622651208</code> ｜ 金額：<b>304,603.00 KRW</b>
+            🚗 <b>樂天租車訂單：</b><code>262265**** (已確認)</code> ｜ 金額：<b>約 30.4 萬 KRW</b>
             <a class="naver-btn" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%98%A4%ED%86%A0%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank">N 樂天取車點</a><br>
             📅 取車：2026-11-27 <b>11:30</b> ／ 還車：2026-11-30 <b>09:30</b>
         </div>
@@ -317,7 +410,7 @@
                 </div>
                 <div class="spot-desc">辦理入境後搭乘接駁車至樂天取車，確認安裝好幼兒汽車安全座椅。</div>
                 <div class="booking-box">
-                    🚗 <b>樂天租車取車時間：</b>11:30 ｜ 訂單編號：<b>2622651208</b>（304,603.00 KRW）
+                    🚗 <b>樂天租車取車時間：</b>11:30 ｜ 訂單編號：<b>262265**** (已確認)</b>
                 </div>
             </div>
 
@@ -646,7 +739,7 @@
                 </div>
                 <div class="spot-desc">前往樂天機場站還車（搭乘接駁車至機場航廈），並於 10:20 前抵達濟州機場虎航櫃檯辦理登機與託運。</div>
                 <div class="booking-box">
-                    🚗 <b>樂天租車還車時間：</b>09:30 ｜ 訂單編號：<b>2622651208</b>
+                    🚗 <b>樂天租車還車時間：</b>09:30 ｜ 訂單編號：<b>262265**** (已確認)</b>
                 </div>
             </div>
 
@@ -714,5 +807,48 @@
         <p>祝全家大小旅途平安、玩得開心！Bon Voyage! ✈️👶</p>
     </footer>
 
+    <script>
+        const SECRET_KEY = "family520";
+
+        function checkAccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const keyFromUrl = urlParams.get('k');
+
+            // 1. 如果 URL 帶有正確 key
+            if (keyFromUrl === SECRET_KEY) {
+                localStorage.setItem('family_access_granted', SECRET_KEY);
+                unlockPage();
+                return;
+            }
+
+            // 2. 如果瀏覽器以前已經驗證過
+            if (localStorage.getItem('family_access_granted') === SECRET_KEY) {
+                unlockPage();
+                return;
+            }
+
+            // 3. 否則顯示阻擋門禁
+            document.getElementById('auth-overlay').style.display = 'flex';
+        }
+
+        function unlockPage() {
+            const overlay = document.getElementById('auth-overlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+        function verifyKey() {
+            const inputVal = document.getElementById('auth-key-input').value.trim();
+            const errorMsg = document.getElementById('auth-error-msg');
+            if (inputVal === SECRET_KEY) {
+                localStorage.setItem('family_access_granted', SECRET_KEY);
+                unlockPage();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // 初始化檢查
+        checkAccess();
+    </script>
 </body>
 </html>

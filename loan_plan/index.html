@@ -60,6 +60,91 @@
             margin: 0 auto;
         }
 
+        /* 門禁防護牆樣式 */
+        #auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #0B0E14, #1A202C);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #FFFFFF;
+        }
+
+        .auth-card {
+            background: rgba(22, 28, 38, 0.9);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 18px;
+            padding: 32px 26px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(16px);
+        }
+
+        .auth-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .auth-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .auth-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+            color: #FFF;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .auth-input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .auth-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), #0099FF);
+            color: #0B0E14;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .auth-btn:hover {
+            opacity: 0.9;
+        }
+
+        .auth-error {
+            color: var(--accent-red);
+            font-size: 0.82rem;
+            margin-top: 12px;
+            display: none;
+        }
+
         /* Top Header */
         .header-card {
             background: linear-gradient(135deg, rgba(26, 32, 44, 0.9), rgba(15, 20, 28, 0.95));
@@ -336,6 +421,20 @@
     </style>
 </head>
 <body>
+
+    <!-- 方案二：金鑰保護門禁 (URL ?k=family520 或輸入密碼) -->
+    <div id="auth-overlay">
+        <div class="auth-card">
+            <div style="font-size:2.8rem; margin-bottom:12px;">🛡️</div>
+            <h2>私人財務控制台受保護</h2>
+            <p>此頁面包含高機密個人財務架構。請點擊專屬安全連結，或於下方輸入通關暗號以解鎖檢視。</p>
+            <div class="auth-input-group">
+                <input type="password" id="auth-key-input" class="auth-input" placeholder="請輸入通關暗號" onkeydown="if(event.key==='Enter') verifyKey()">
+                <button class="auth-btn" onclick="verifyKey()">解鎖</button>
+            </div>
+            <div id="auth-error-msg" class="auth-error">暗號不正確，請重新輸入</div>
+        </div>
+    </div>
 
     <div class="container">
         
@@ -728,6 +827,49 @@
         }
 
         initSetupChecklist();
+
+        // 方案二：門禁檢查邏輯
+        const SECRET_KEY = "family520";
+
+        function checkAccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const keyFromUrl = urlParams.get('k');
+
+            // 1. 如果 URL 帶有正確 key
+            if (keyFromUrl === SECRET_KEY) {
+                localStorage.setItem('family_access_granted', SECRET_KEY);
+                unlockPage();
+                return;
+            }
+
+            // 2. 如果瀏覽器以前已經驗證過
+            if (localStorage.getItem('family_access_granted') === SECRET_KEY) {
+                unlockPage();
+                return;
+            }
+
+            // 3. 否則顯示阻擋門禁
+            document.getElementById('auth-overlay').style.display = 'flex';
+        }
+
+        function unlockPage() {
+            const overlay = document.getElementById('auth-overlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+        function verifyKey() {
+            const inputVal = document.getElementById('auth-key-input').value.trim();
+            const errorMsg = document.getElementById('auth-error-msg');
+            if (inputVal === SECRET_KEY) {
+                localStorage.setItem('family_access_granted', SECRET_KEY);
+                unlockPage();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // 初始化檢查門禁
+        checkAccess();
     </script>
 </body>
 </html>
